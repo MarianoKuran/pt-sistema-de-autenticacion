@@ -2,11 +2,12 @@
     <div class="card shadow-sm p-4" style="width: 400px;">
         <h4 class="mb-3 text-center">Iniciar sesión</h4>
 
-        @if ($errorMessage)
-            <div class="alert alert-danger py-2">
-                {{ $errorMessage }}
-            </div>
-        @endif
+        <div x-data="{ showError: false, message: '' }" x-on:login-error.window="message = $event.detail.message; showError = true; setTimeout(() => showError = false, 3000);">
+            <template x-if="showError">
+                <div class="alert alert-danger mt-2" x-text="message"></div>
+            </template>
+        </div>
+        <div wire:ignore id="success-alert" class="alert alert-success mt-2 d-none"></div>
 
         <form wire:submit.prevent="login">
             <div class="mb-3">
@@ -27,7 +28,8 @@
             </div>
 
             <button type="submit" class="btn btn-primary w-100">
-                Ingresar
+                <span wire:loading.remove>Ingresar</span>
+                <span wire:loading>Procesando...</span>
             </button>
 
             <div x-data>
@@ -38,4 +40,20 @@
             </div>
         </form>
     </div>
+
+    <script>
+        window.addEventListener('user-logged-in', event => {
+            const alertBox = document.getElementById('success-alert');
+            if (!alertBox) return;
+
+            alertBox.innerText = event.detail.message;
+            alertBox.classList.toggle('d-none', false);
+
+            console.log(document.getElementById('success-alert'));
+            
+            setTimeout(() => {
+                window.location.href = '/dashboard';
+            }, 800);
+        });
+    </script>
 </div>

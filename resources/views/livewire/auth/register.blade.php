@@ -2,6 +2,8 @@
     <div class="card shadow-sm p-4" style="width: 400px;">
         <h4 class="mb-3 text-center">Crear cuenta</h4>
 
+        <div wire:ignore id="success-alert" class="alert alert-success mt-2 d-none"></div>
+        
         <form wire:submit.prevent="register">
             <div class="mb-3">
                 <label for="name" class="form-label">Nombre completo</label>
@@ -26,8 +28,9 @@
                 <input wire:model.defer="password_confirmation" type="password" class="form-control" id="password_confirmation" placeholder="********">
             </div>
 
-            <button type="submit" class="btn btn-primary w-100 mb-3">
-                Registrarme
+            <button type="submit" class="btn btn-primary w-100">
+                <span wire:loading.remove>Registrarme</span>
+                <span wire:loading>Procesando...</span>
             </button>
 
             <div x-data>
@@ -40,4 +43,20 @@
             </div>
         </form>
     </div>
+
+    <script>
+        window.addEventListener('user-registered', event => {
+            const alertBox = document.getElementById('success-alert');
+            if (!alertBox) return;
+
+            alertBox.innerText = event.detail.message;
+            alertBox.classList.toggle('d-none', false);
+
+            console.log(document.getElementById('success-alert'));
+            
+            setTimeout(() => {
+                window.location.href = '/dashboard';
+            }, 800);
+        });
+    </script>
 </div>

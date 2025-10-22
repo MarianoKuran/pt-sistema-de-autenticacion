@@ -36,10 +36,11 @@ class Login extends Component
 
         if (Auth::attempt($credentials, $this->remember)) {
             session()->regenerate();
-            return redirect()->intended('/dashboard');
+            $this->dispatch('user-logged-in', message: 'Inicio de sesión exitoso.');
+            return;
         }
 
-        $this->errorMessage = 'Las credenciales no son válidas.';
+        $this->dispatch('login-error', message: 'Credenciales incorrectas.');
     }
 
     public function render()

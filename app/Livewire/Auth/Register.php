@@ -46,7 +46,7 @@ class Register extends Component
 
         Auth::login($user);
 
-        return redirect()->route('dashboard');
+        $this->dispatch('user-registered', message: 'Cuenta creada exitosamente.');
     }
 
     public function render()
