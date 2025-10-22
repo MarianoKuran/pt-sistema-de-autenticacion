@@ -2,7 +2,9 @@
 
 namespace App\Livewire\Auth;
 
+use App\Http\Requests\LoginUserRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 use Livewire\Component;
 
 class Login extends Component
@@ -14,10 +16,23 @@ class Login extends Component
 
     public function login()
     {
-        $credentials = $this->validate([
-            'email' => ['required', 'email:rfc,dns'],
-            'password' => ['required'],
-        ]);
+        $formRequest = new LoginUserRequest();
+        
+        $this->resetErrorBag();
+        $validator = Validator::make(
+            [
+                'email' => $this->email,
+                'password' => $this->password,
+            ],
+            $formRequest->rules()
+        );
+
+        if ($validator->fails()) {
+            $this->setErrorBag($validator->errors());
+            return;
+        }
+
+        $credentials = $validator->validated();
 
         if (Auth::attempt($credentials, $this->remember)) {
             session()->regenerate();

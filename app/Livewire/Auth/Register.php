@@ -2,10 +2,11 @@
 
 namespace App\Livewire\Auth;
 
+use App\Http\Requests\RegisterUserRequest;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules\Password;
+use Illuminate\Support\Facades\Validator;
 use Livewire\Component;
 
 class Register extends Component
@@ -17,20 +18,25 @@ class Register extends Component
 
     public function register()
     {
-        $validated = $this->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email:rfc,dns', 'max:255', 'unique:users,email'],
-            'password' => [
-                'required',
-                'confirmed',
-                Password::min(8)
-                    ->letters()
-                    ->mixedCase()
-                    ->numbers()
-                    ->symbols()
-                    ->uncompromised(),
+        $formRequest = new RegisterUserRequest();
+
+        $this->resetErrorBag();
+        $validator = Validator::make(
+            [
+                'name' => $this->name,
+                'email' => $this->email,
+                'password' => $this->password,
+                'password_confirmation' => $this->password_confirmation,
             ],
-        ]);
+            $formRequest->rules()
+        );
+
+        if ($validator->fails()) {
+            $this->setErrorBag($validator->errors());
+            return;
+        }
+
+        $validated = $validator->validated();
 
         $user = User::create([
             'name' => $validated['name'],
