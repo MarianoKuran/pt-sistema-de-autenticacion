@@ -1,0 +1,9 @@
+// imports
+@import "bootstrap/scss/bootstrap";
+
+// variables/partial
+@import "styles/_variables";
+@import "styles/_components";
+
+// custom
+body { background: $body-bg; }
