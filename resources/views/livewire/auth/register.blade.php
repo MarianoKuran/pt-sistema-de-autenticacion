@@ -1,0 +1,43 @@
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+    <div class="card shadow-sm p-4" style="width: 400px;">
+        <h4 class="mb-3 text-center">Crear cuenta</h4>
+
+        <form wire:submit.prevent="register">
+            <div class="mb-3">
+                <label for="name" class="form-label">Nombre completo</label>
+                <input wire:model.defer="name" type="text" class="form-control" id="name" placeholder="Tu nombre">
+                @error('name') <small class="text-danger">{{ $message }}</small> @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input wire:model.defer="email" type="email" class="form-control" id="email" placeholder="tu@email.com">
+                @error('email') <small class="text-danger">{{ $message }}</small> @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Contraseña</label>
+                <input wire:model.defer="password" type="password" class="form-control" id="password" placeholder="********">
+                @error('password') <small class="text-danger">{{ $message }}</small> @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="password_confirmation" class="form-label">Confirmar contraseña</label>
+                <input wire:model.defer="password_confirmation" type="password" class="form-control" id="password_confirmation" placeholder="********">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mb-3">
+                Registrarme
+            </button>
+
+            <div x-data>
+                <p class="text-center mb-0">
+                    ¿Ya tenés cuenta?
+                    <a href="#" @click.prevent="window.location.href = '{{ route('login') }}'">
+                        Iniciar sesión
+                    </a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
