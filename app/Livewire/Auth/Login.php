@@ -13,11 +13,13 @@ class Login extends Component
     public string $password = '';
     public bool $remember = false;
     public string $errorMessage = '';
+    public string $successMessage = '';
 
     public function login()
     {
         $formRequest = new LoginUserRequest();
-        
+        $this->errorMessage = 'Credenciales incorrectas.';
+        $this->successMessage = 'Inicio de sesión exitoso.';
         $this->resetErrorBag();
         $validator = Validator::make(
             [
@@ -36,11 +38,11 @@ class Login extends Component
 
         if (Auth::attempt($credentials, $this->remember)) {
             session()->regenerate();
-            $this->dispatch('user-logged-in', message: 'Inicio de sesión exitoso.');
+            $this->dispatch('user-logged-in', message: $this->successMessage);
             return;
         }
 
-        $this->dispatch('login-error', message: 'Credenciales incorrectas.');
+        $this->dispatch('login-error', message: $this->errorMessage);
     }
 
     public function render()
