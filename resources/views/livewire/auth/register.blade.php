@@ -3,8 +3,12 @@
         <h4 class="mb-3 text-center">Crear cuenta</h4>
 
         <div wire:ignore id="success-alert" class="alert alert-success mt-2 d-none"></div>
-        
-        <form wire:submit.prevent="register">
+
+        <div id="recaptcha-token-container">
+            <input wire:model="recaptcha_token" type="hidden" id="recaptcha_token">
+        </div>
+
+        <form id="register-form">
             <div class="mb-3">
                 <label for="name" class="form-label">Nombre completo</label>
                 <input wire:model.defer="name" type="text" class="form-control" id="name" placeholder="Tu nombre">
@@ -43,20 +47,37 @@
             </div>
         </form>
     </div>
+</div>
 
+@script
     <script>
-        window.addEventListener('user-registered', event => {
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // prevenir el submit normal
+
+            grecaptcha.ready(function() {
+                grecaptcha.execute("{{ config('google.recaptcha.site_key') }}", {action: 'register'}).then(function(token) {
+                    // Poner el token en el input hidden
+                    $wire.set('recaptcha_token', token);
+
+                    // Luego disparar Livewire
+                    $wire.dispatch('submitRegister');
+                    
+                }).catch(function(error) {
+                    console.error('Error al obtener el token de reCAPTCHA:', error);
+                });
+            });
+        });
+
+        $wire.on('user-registered', event => {
             const alertBox = document.getElementById('success-alert');
             if (!alertBox) return;
 
-            alertBox.innerText = event.detail.message;
+            alertBox.innerText = event.message;
             alertBox.classList.toggle('d-none', false);
-
-            console.log(document.getElementById('success-alert'));
             
             setTimeout(() => {
                 window.location.href = '/dashboard';
             }, 800);
         });
     </script>
-</div>
+@endscript

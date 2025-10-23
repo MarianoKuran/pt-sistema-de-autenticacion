@@ -21,12 +21,13 @@ class RegisterUserRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
-    public function rules()
+    public function rules(): array
     {
         return [
             'name' => 'required|string|max:255',
             'email' => 'required|email:rfc,dns|unique:users,email',
             'password' => ['required', 'confirmed', Password::defaults()],
+            'recaptcha_token' => ['required', new \App\Rules\ValidRecaptcha],
         ];
     }
 }

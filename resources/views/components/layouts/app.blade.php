@@ -15,6 +15,8 @@
         @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     @endif
 
+    <script src="https://www.google.com/recaptcha/api.js?render={{ config('google.recaptcha.site_key') }}" ></script>
+
     @livewireStyles
 </head>
 <body class="bg-light">
