@@ -15,7 +15,7 @@
 
             <div class="mb-3">
                 <label for="code" class="form-label">Código</label>
-                <input wire:model.defer="code" type="text" id="code" class="form-control">
+                <input wire:model.defer="code" type="text" id="code" class="form-control" placeholder="123456 para continuar...">
                 @error('code') <span class="text-danger">{{ $message }}</span> @enderror
             </div>
 

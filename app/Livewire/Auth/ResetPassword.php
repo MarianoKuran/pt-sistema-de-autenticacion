@@ -18,7 +18,6 @@ class ResetPassword extends Component
         $this->email = Session::get('password_reset_email');
         
         $this->validate([
-            'email' => 'required|email|exists:users,email',
             'password' => 'required|string|min:8|confirmed',
         ]);
 
