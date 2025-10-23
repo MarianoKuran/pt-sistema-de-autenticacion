@@ -10,7 +10,7 @@
         </div>
 
 
-        @if ($sendedCode)
+        @if ($isSended)
             <div wire:ignore id="error-alert" class="alert alert-danger mt-2 d-none"></div>
 
             <div class="mb-3">
@@ -35,7 +35,7 @@
                 </div>
                 <button type="submit" class="btn btn-primary w-100">
                     <span wire:loading.remove>Enviar enlace</span>
-                    <span wire:loading>Procesando...</span>
+                    <span wire:loading>Enviando código...</span>
                 </button>
 
                 <div class="text-center mt-3">

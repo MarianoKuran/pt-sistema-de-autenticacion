@@ -2,19 +2,24 @@
 
 namespace App\Livewire\Auth;
 
+use App\Mail\ResetPasswordCodeMail;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Session;
 use Livewire\Component;
+use Illuminate\Support\Str;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Mail;
 
 class ForgotPassword extends Component
 {
     public string $email = '';
+    public string $isSended = '';
+    public string $code;
     public string $sendedCode = '';
-    public string $code = '';
 
     public function mount()
     {
-        $this->sendedCode = false;
+        $this->isSended = false;
     }
 
     public function sendResetLink()
@@ -25,19 +30,21 @@ class ForgotPassword extends Component
             'email' => 'required|email'
         ]);
 
-        $status = Password::sendResetLink(['email' => $this->email]);
+        $this->sendedCode = Str::upper(Str::random(6));
 
-        $this->sendedCode = true;
+        Mail::to($this->email)->send(new ResetPasswordCodeMail($this->sendedCode));
+
+        $this->isSended = true;
     }
 
     public function redirectResetPassword()
     {
-        if ($this->code === '123456') {
-            Session::put('password_reset_email', $this->email);
-            return redirect()->route('password.reset');
-        } else {
-            $this->dispatch('invalid-code', message: 'El código ingresado es incorrecto.');
+        if ($this->sendedCode !== $this->code) {
+            $this->dispatch('invalid-code', message: 'Codigo incorreto.');
+            return;
         }
+
+        return redirect()->route('password.reset');
     }
 
     public function render()
