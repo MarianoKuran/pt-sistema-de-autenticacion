@@ -17,7 +17,7 @@
 
         @livewireStyles
     </head>
-    <body class="bg-light">
+    <body>
         <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
             <div class="container">
                 <a class="navbar-brand" href="#">MiApp</a>

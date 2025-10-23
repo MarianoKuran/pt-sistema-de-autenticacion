@@ -19,7 +19,7 @@
 
     @livewireStyles
 </head>
-<body class="bg-light">
+<body>
     {{ $slot }}
 
     @livewireScripts

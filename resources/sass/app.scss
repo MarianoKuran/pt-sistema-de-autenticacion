@@ -7,3 +7,56 @@
 
 // custom
 body { background: $body-bg; }
+
+// Variables de color
+$primary-color: #000000;
+$danger-color: #dc3545;
+
+// Animaciones
+@keyframes fadeSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+// Estilos
+.container {
+  text-align: center;
+  h2 {
+    animation: fadeSlideDown 1s ease forwards;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: $primary-color;
+  }
+
+  form {
+    button {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      color: $danger-color;
+      background: transparent;
+      border-radius: 0.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        animation: pulse 0.6s infinite;
+        background-color: $danger-color;
+        color: #fff;
+      }
+    }
+  }
+}
+
