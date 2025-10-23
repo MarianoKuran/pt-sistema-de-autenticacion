@@ -2,6 +2,7 @@
     <div class="card shadow-sm p-4" style="width: 400px;">
         <h4 class="mb-3 text-center">Crear cuenta</h4>
 
+        <div wire:ignore id="error-alert" class="alert alert-danger mt-2 d-none"></div>
         <div wire:ignore id="success-alert" class="alert alert-success mt-2 d-none"></div>
 
         <div id="recaptcha-token-container">
@@ -52,24 +53,23 @@
 @script
     <script>
         document.getElementById('register-form').addEventListener('submit', function(e) {
-            e.preventDefault(); // prevenir el submit normal
+            e.preventDefault();
 
             grecaptcha.ready(function() {
                 grecaptcha.execute("{{ config('google.recaptcha.site_key') }}", {action: 'register'}).then(function(token) {
-                    // Poner el token en el input hidden
                     $wire.set('recaptcha_token', token);
-
-                    // Luego disparar Livewire
                     $wire.dispatch('submitRegister');
-                    
                 }).catch(function(error) {
-                    console.error('Error al obtener el token de reCAPTCHA:', error);
+                    let alertBox = document.getElementById('error-alert');
+                    if (!alertBox) return;
+                    alertBox.innerText = 'Error al obtener el token de reCAPTCHA';
+                    alertBox.classList.toggle('d-none', false);
                 });
             });
         });
 
         $wire.on('user-registered', event => {
-            const alertBox = document.getElementById('success-alert');
+            let alertBox = document.getElementById('success-alert');
             if (!alertBox) return;
 
             alertBox.innerText = event.message;

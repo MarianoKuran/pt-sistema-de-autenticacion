@@ -3,11 +3,8 @@
 namespace App\Livewire\Auth;
 
 use App\Mail\ResetPasswordCodeMail;
-use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Facades\Session;
 use Livewire\Component;
 use Illuminate\Support\Str;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\Mail;
 
 class ForgotPassword extends Component
