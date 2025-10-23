@@ -38,6 +38,11 @@
                     <a href="#" @click.prevent="window.location.href = '{{ route('register') }}'">Regístrate</a>
                 </p>
             </div>
+            <div x-data>
+                <p class="text-center mb-0 mt-4">
+                    <a href="#" @click.prevent="window.location.href = '{{ route('forgot.password') }}'">Olvidé mi contraseña</a>
+                </p>
+            </div>
         </form>
     </div>
 
